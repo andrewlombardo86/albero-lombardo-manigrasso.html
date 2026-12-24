@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albero Genealogico — Famiglia Lombardo & Manigrasso</title>
+  <style>
+    @page { size: A4 landscape; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 16px; background: #f4efe6; color: #1f2937;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+    .toolbar {
+      max-width: 1100px; margin: 0 auto 14px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; background: #1e293b; color: #fff;
+      padding: 12px 16px; border-radius: 12px; font-family: sans-serif;
+    }
+    .btn-print {
+      background: #f59e0b; color: #1e293b; border: none; border-radius: 8px;
+      padding: 10px 18px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+    .sheet {
+      max-width: 1100px; margin: 0 auto; background: #fffdf9;
+      border: 3px double #8b5a2b; border-radius: 10px; padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .header {
+      text-align: center; border-bottom: 2px solid #8b5a2b; padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .header h1 { margin: 0; font-size: 1.55rem; color: #5c3a18; letter-spacing: 0.5px; }
+    .header p { margin: 4px 0 0; font-size: 0.88rem; color: #6b4c2e; font-style: italic; }
+
+    .gen-label {
+      font-family: sans-serif; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 1px; color: #8b5a2b; margin: 10px 0 6px; text-align: center;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-1 { display: grid; grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+
+    .node {
+      background: #fdf8f0; border: 1.5px solid #b07d48; border-radius: 8px;
+      padding: 9px 11px; font-size: 0.8rem; line-height: 1.38;
+    }
+    .node.gold { background: #fef6e4; border: 2px solid #b45309; }
+    .node.root { background: #f3e8d2; border: 2.5px solid #5c3a18; text-align: center; }
+    .role {
+      font-family: sans-serif; font-size: 0.66rem; font-weight: 800;
+      text-transform: uppercase; color: #9a3412; margin-bottom: 2px;
+    }
+    .name { font-size: 0.96rem; font-weight: 700; color: #1c1917; margin-bottom: 3px; }
+    .nick { font-style: italic; color: #7c2d12; font-size: 0.82rem; font-weight: 700; }
+    .detail { color: #374151; font-size: 0.76rem; }
+    .connector {
+      text-align: center; color: #8b5a2b; font-size: 1rem; font-weight: bold; margin: 4px 0;
+    }
+    .marriage-banner {
+      background: #f5ebd6; border: 1px dashed #8b5a2b; border-radius: 6px;
+      padding: 6px 10px; margin-top: 6px; font-size: 0.74rem; color: #451a03;
+    }
+    .footer {
+      margin-top: 14px; padding-top: 8px; border-top: 1px solid #d6c3a5;
+      font-size: 0.72rem; color: #6b7280; display: flex; justify-content: space-between;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border-width: 2px; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>📜 <strong>Scheda Genealogica Pronta per Download / Stampa PDF</strong></span>
+    <button class="btn-print" onclick="window.print()">🖨️ Salva come PDF / Stampa</button>
+  </div>
+
+  <div class="sheet">
+    <div class="header">
+      <h1>ALBERO GENEALOGICO — FAMIGLIA LOMBARDO &amp; MANIGRASSO</h1>
+      <p>Ricostruzione documentale dagli Atti Originali di Stato Civile • Solarino (SR) e Carosino (TA)</p>
+    </div>
+
+    <div class="gen-label">III Generazione — Bisnonni Paterni e Materni</div>
+    <div class="grid-4">
+      <div class="node">
+        <div class="role">Bisnonni Paterni (Linea Lombardo)</div>
+        <div class="name">Sebastiano Lombardo</div>
+        <div class="detail">Nato ca. 1894–1895 (27 anni nel 1922) • Contadino, domiciliato a Solarino (SR).</div>
+        <div class="name" style="margin-top:4px;">Giuseppa Terranova</div>
+        <div class="detail">Casalinga, residente a Solarino • Deceduta prima del 6 maggio 1942.</div>
+      </div>
+
+      <div class="node">
+        <div class="role">Bisnonni Paterni (Linea Cavallaro)</div>
+        <div class="name">Salvatore Cavallaro</div>
+        <div class="name" style="margin-top:3px;">Carmela Calafiore</div>
+        <div class="detail" style="margin-top:4px;">Genitori di Angela Cavallaro • Documentati nell'Atto di Matrimonio n. 15/1942 (Solarino).</div>
+      </div>
+
+      <div class="node">
+        <div class="role">Bisnonni Materni (Linea Manigrasso)</div>
+        <div class="name">Ramo di Carosino (TA)</div>
+        <div class="detail">Famiglia storica originaria di Carosino (Taranto, Puglia) • Da completare con atto di nascita di Michele Manigrasso.</div>
+      </div>
+
+      <div class="node">
+        <div class="role">Bisnonni Materni (Linea Interlandi)</div>
+        <div class="name">Carmelo Interlandi</div>
+        <div class="name" style="margin-top:3px;">Emanuela Papa</div>
+        <div class="detail" style="margin-top:4px;">Genitori di Lucia Interlandi • Famiglia storica di Solarino (SR).</div>
+      </div>
+    </div>
+
+    <div class="connector">⬇ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⬇</div>
+
+    <div class="gen-label">II Generazione — Nonni Paterni e Materni</div>
+    <div class="grid-2">
+      <div class="node gold">
+        <div class="role">Nonni Paterni — Solarino (SR)</div>
+        <div class="name">Concetto Lombardo <span class="nick">("Don Cuncettu u chiacchiaruni")</span></div>
+        <div class="detail">
+          • <strong>Nascita:</strong> 3 marzo 1922, ore 03:00, in <strong>Via Machiavelli n. 15</strong>, Solarino (Atto Nascita n. 49/1922, dichiarato il 05/03/1922 ore 10:30 al Sindaco Cav. Carmelo La Monica).<br>
+          • <strong>Testimoni di nascita:</strong> Salvatore Lombardo (31 anni, contadino) e Salvatore Indelicato (40 anni, sarto).<br>
+          • <strong>Professione:</strong> Barbiere a Solarino.
+        </div>
+        <div class="name" style="margin-top:6px;">Angela Cavallaro</div>
+        <div class="detail">
+          • <strong>Nascita:</strong> Solarino, ca. 1923–1924 (18 anni al matrimonio) • Casalinga.
+        </div>
+        <div class="marriage-banner">
+          💍 <strong>Matrimonio (Atto n. 15, Parte II, Serie A / 1942):</strong> Celebrato il <strong>6 maggio 1942 alle ore 08:30</strong> nella Chiesa Madre di <strong>San Paolo Apostolo</strong> (Solarino) dal parroco <strong>Rev. Vincenzo Raimondo</strong> (pubblicazioni 19 e 26 aprile 1942; trascritto il 10/05/1942 ore 13:20 dal Commissario Prefettizio Cav. Uff. Rag. Guglielmo Li Greci).
+        </div>
+      </div>
+
+      <div class="node gold">
+        <div class="role">Nonni Materni — Carosino (TA) &amp; Solarino (SR)</div>
+        <div class="name">Michele Manigrasso</div>
+        <div class="detail">
+          • <strong>Origine:</strong> Originario di <strong>Carosino (Taranto)</strong>, Puglia.
+        </div>
+        <div class="name" style="margin-top:8px;">Lucia Interlandi</div>
+        <div class="detail">
+          • <strong>Origine:</strong> Nata a <strong>Solarino (Siracusa)</strong>, figlia di Carmelo Interlandi ed Emanuela Papa.
+        </div>
+        <div class="marriage-banner">
+          💍 <strong>Unione Familiare Puglia – Sicilia:</strong> Unisce la stirpe tarantina dei <strong>Manigrasso</strong> (Carosino) con la stirpe iblea degli <strong>Interlandi–Papa</strong> (Solarino).
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">⬇</div>
+
+    <div class="gen-label">I Generazione — Radice / Discendente</div>
+    <div class="grid-1">
+      <div class="node root">
+        <div class="role">Discendente</div>
+        <div class="name" style="font-size:1.1rem;">Concetto Andrea Lombardo</div>
+        <div class="detail">Originario di Solarino (SR) • Residente a Floridia / Cugno di Canne (SR)</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Fonti: Archivio di Stato di Siracusa / FamilySearch (Reg. 007977155, Atto 49/1922; Reg. 100109731, Atto 15/1942)</span>
+      <span>Documento storico familiare • Dicembre 2026</span>
+    </div>
+  </div>
+</body>
+</html>
